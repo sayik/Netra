@@ -19,7 +19,7 @@ h1{font-size:1.7rem}
 blockquote{font-weight:700}
 figcaption{font-size:.75em;margin-top:.3em}
 /* liquid glass */
-.controls,.about{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 45%,rgba(255,255,255,.22)),color-mix(in srgb,var(--panel) 45%,transparent);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -8px 20px rgba(255,255,255,.12),0 12px 36px rgba(0,0,0,.18)}
+.controls,.about{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 45%,rgba(255,255,255,.12)),color-mix(in srgb,var(--panel) 20%,transparent);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -8px 20px rgba(255,255,255,.12),0 12px 36px rgba(0,0,0,.18)}
 .controls{align-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.7rem;margin:1rem;padding:.6rem;border-radius:2rem}
 .group{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.15rem}
 .seg,label.group{padding:.25rem;border-radius:2rem;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 4px rgba(0,0,0,.12)}
