@@ -7,3 +7,5 @@ Backgrounds: cream, desert, sea, sky, space. Five speed levels.
 It is a screen-break aid, not a medical treatment.
 
 - [Open Netra](https://example.com/)
+
+Coordinated also includes oval and diamond paths. Each background has optional ambient sound.
