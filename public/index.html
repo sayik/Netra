@@ -22,6 +22,7 @@
 <main class="app">
   <header><h1>Netra</h1><p>Healthy eye</p><span id="move"></span></header>
   <div id="stage" data-mode="text"><figure id="mover"><blockquote id="quote"></blockquote><figcaption id="author"></figcaption><span id="dot" aria-hidden="true"></span></figure></div>
+  <div class="dock">
   <nav class="controls" aria-label="Exercise controls">
     <div class="group seg" role="group" aria-label="Show">
       <button data-show="text" aria-pressed="true">Text</button>
@@ -38,6 +39,11 @@
     </div>
     <button id="play">Pause</button>
   </nav>
+  <div class="controls" role="group" aria-label="Sound">
+    <button id="mute" class="muted" aria-label="Unmute"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+    <input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume">
+  </div>
+  </div>
 </main>
 <section class="about">
   <h2>What is Netra?</h2>

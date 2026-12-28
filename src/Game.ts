@@ -1,3 +1,4 @@
+import { setSound, setSoundScene } from "./Sound.js";
 const QUOTES: [string, string?][] = [
   ["The journey of a thousand miles begins with a single step.", "Lao Tzu"],
   ["No act of kindness, no matter how small, is ever wasted.", "Aesop"],
@@ -94,6 +95,7 @@ function choose(group: string, value: string) {
 function setScene(name: string) {
   document.documentElement.dataset.scene = name;
   choose("bg", name);
+  setSoundScene(name);
   try { localStorage.setItem("netra-scene", name); } catch { /* storage blocked */ }
 }
 document.querySelectorAll<HTMLButtonElement>("[data-bg]").forEach(b => b.onclick = () => setScene(b.dataset.bg!));
@@ -105,6 +107,16 @@ document.querySelectorAll<HTMLButtonElement>("[data-pattern]").forEach(b => b.on
 });
 const showPlay = () => { play.textContent = paused ? "Start" : "Pause"; };
 play.onclick = () => { paused = !paused; showPlay(); };
+
+const mute = el<HTMLButtonElement>("mute"), volume = el<HTMLInputElement>("volume");
+let muted = true;
+function sound() {
+  mute.setAttribute("aria-label", muted ? "Unmute" : "Mute");
+  mute.classList.toggle("muted", muted);
+  setSound(muted, Number(volume.value) / 100);
+}
+mute.onclick = () => { muted = !muted; sound(); };
+volume.oninput = () => { muted = false; sound(); };
 
 let saved = "cream";
 try { saved = localStorage.getItem("netra-scene") || saved; } catch { /* storage blocked */ }
