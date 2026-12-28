@@ -1,5 +1,18 @@
 import { setSound, setSoundScene } from "./Sound.js";
 const QUOTES: [string, string?][] = [
+  ["Well begun is half done.", "Aristotle"],
+  ["You are doing well."],
+  ["One step at a time."],
+  ["Today holds good things."],
+  ["Be gentle with yourself."],
+  ["Small wins count."],
+  ["Breathe, then begin."],
+  ["Kindness travels far."],
+  ["Stay curious."],
+  ["Your effort matters."],
+  ["Rest is productive too."],
+  ["Good things take time."],
+  ["Smile, you are learning."],
   ["The journey of a thousand miles begins with a single step.", "Lao Tzu"],
   ["No act of kindness, no matter how small, is ever wasted.", "Aesop"],
   ["A thing of beauty is a joy for ever.", "John Keats"],
