@@ -26,16 +26,28 @@ function tone(freq: number, level: number, length = 0) {
     osc.stop(now + length);
   } else nodes.push(osc);
 }
+const FILES = ["sea", "desert", "space"];       // these play Assets/audio/<name>.wav
+let request = 0;                                  // ignores a file that loads after the scene has changed
+async function loop(name: string) {
+  const mine = request;
+  try {
+    const res = await fetch(`Assets/audio/${name}.wav`);
+    if (!res.ok) throw new Error(`${res.status}`);
+    const buffer = await ctx!.decodeAudioData(await res.arrayBuffer());
+    if (mine !== request) return;
+    const src = ctx!.createBufferSource();
+    src.buffer = buffer; src.loop = true; src.connect(master); src.start(); nodes.push(src);
+  } catch (error) { console.error(`Could not play ${name} audio`, error); }
+}
 function play() {
+  request++;
   nodes.forEach(n => n.stop()); nodes = []; clearInterval(timer);
   if (scene === "cream") source("bandpass", 543, 0.6, 1);        // white noise centred on 543 Hz
-  if (scene === "desert") source("bandpass", 320, 0.9, 1.2, 0.08);
-  if (scene === "sea") { source("lowpass", 500, 0.6, 0.7, 0.11); source("highpass", 2500, 0.04, 0.7, 0.11); }
+  if (FILES.includes(scene)) loop(scene);
   if (scene === "sky") {
     source("lowpass", 700, 0.25, 0.7, 0.07);
     timer = window.setInterval(() => { if (!muted && Math.random() < 0.6) tone(2200 + Math.random() * 1200, 0.05, 0.15); }, 1800);
   }
-  if (scene === "space") { tone(65, 0.18); tone(65.5, 0.18); tone(98, 0.07); source("lowpass", 200, 0.15); }
 }
 function level() { if (ctx) master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.1); }
 
