@@ -1,20 +1,16 @@
 # Netra (healthy eye)
-A free eye focus and tracking exercise for screen breaks.
+An vision based focus and exercise app for eye health.
 
-## Run
+Created by Sayi Krishna P K. Copyright (c) 2026, all rights reserved (see LICENSE).
+
+## Run locally
     npm install
     npm run build
     npx serve public
 
-## Versions
-`V1` is the MVP. See `git log --oneline` for later changes; `git checkout V1` then `npm run build` runs the MVP.
-
 ## transition
-`ZOOM_CYCLE_MS` in `src/Game.ts`, marked `// transition`, is the time for one smooth zoom from smallest to largest and back
-(48000 = 48 seconds). A new sentence appears after each cycle. After editing, run `npm run build` and reload.
+`ZOOM_CYCLE_MS` in `src/Game.ts`, marked `// transition`, is the time for one zoom in and out
+(48000 = 48 seconds). A new sentence appears after each cycle. Rebuild after editing.
 
-## Before deploying
-Replace `https://example.com` in index.html, robots.txt, sitemap.xml and llms.txt with your domain.
-
-## Credits
-Based on BlinkCamp by ErezShahaf (MIT License, see LICENSE).
+## Deploy
+Build, then upload the contents of `public/` to the S3 bucket and invalidate the CloudFront cache.
