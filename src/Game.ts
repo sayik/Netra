@@ -15,21 +15,22 @@ const QUOTES: [string, string?][] = [
 const ZOOM_CYCLE_MS = 48000;
 const MIN_SIZE = 10, MAX_SIZE = 25;              // px (MAX_SIZE must match #mover font-size and dot size in styles.css)
 type Vec = { x: number; y: number };
-const MOVES: [string, (a: number, r: Vec) => Vec][] = [
-  ["Horizontal", (a, r) => ({ x: Math.sin(a) * r.x, y: 0 })],
-  ["Vertical", (a, r) => ({ x: 0, y: Math.sin(a) * r.y })],
-  ["Diagonal", (a, r) => ({ x: Math.sin(a) * r.x, y: Math.sin(a) * r.y })],
-  ["Diagonal", (a, r) => ({ x: Math.sin(a) * r.x, y: -Math.sin(a) * r.y })],
-  // Spirals out from the centre, circles once, spirals back, so it joins the other moves without a jump.
-  ["Circular", (a, r) => { const m = Math.min(r.x, r.y) * Math.max(0, Math.min(1, a / Math.PI, (Math.PI * 4 - a) / Math.PI));
-    return { x: Math.cos(a) * m, y: Math.sin(a) * m }; }],
+// Coordinated paths are lists of vertices (-1..1 of the stage), travelled at constant speed.
+const ring = (sy: number): Vec[] => Array.from({ length: 73 }, (_, i) => ({ x: Math.cos(i * Math.PI / 36), y: Math.sin(i * Math.PI / 36) * sy }));
+const P = (...v: number[][]): Vec[] => v.map(([x, y]) => ({ x, y }));
+const MOVES: { name: string; path: Vec[]; round?: boolean }[] = [
+  { name: "Horizontal", path: P([1,0], [-1,0], [1,0], [-1,0], [0,0]) },
+  { name: "Vertical", path: P([0,1], [0,-1], [0,1], [0,-1], [0,0]) },
+  { name: "Diagonal", path: P([1,1], [-1,-1], [0,0], [1,-1], [-1,1], [0,0]) },
+  { name: "Circular", path: [...ring(1), ...P([0,0])], round: true },
+  { name: "Oval", path: [...ring(0.55), ...P([0,0])] },
+  { name: "Diamond", path: P([1,0], [0,1], [-1,0], [0,-1], [1,0], [0,0]) },
 ];
-
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const stage = el("stage"), mover = el("mover"), quote = el("quote"), author = el("author");
 const size = el<HTMLInputElement>("size"), speed = el<HTMLInputElement>("speed"), play = el<HTMLButtonElement>("play"), moveName = el("move");
 
-let pattern = "coordinated", move = 0, angle = 0, elapsed = 0, last = 0, quoteIndex = -1;
+let pattern = "coordinated", move = 0, vertex = 0, elapsed = 0, last = 0, quoteIndex = -1;
 let heldSize: number | null = null, joining = false;   // heldSize lasts until the page is reloaded
 let pos: Vec = { x: 0, y: 0 }, goal: Vec = { x: 0, y: 0 };
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,7 +54,7 @@ function currentSize() {
   return heldSize ?? MIN_SIZE + (MAX_SIZE - MIN_SIZE) * wave;
 }
 function updateLabel() {
-  moveName.textContent = pattern === "random" ? "Random path" : MOVES[move][0];
+  moveName.textContent = pattern === "random" ? "Random path" : MOVES[move].name;
 }
 function frame(now: number) {
   const dt = Math.min((now - (last || now)) / 1000, 0.05);
@@ -63,20 +64,20 @@ function frame(now: number) {
     elapsed += dt * 1000;
     if (elapsed >= ZOOM_CYCLE_MS) { elapsed %= ZOOM_CYCLE_MS; nextQuote(); }
     const v = Number(speed.value) * Math.min(1, Math.max(0.6, window.innerWidth / 900));
-    if (pattern === "coordinated" && !joining) {
-      const reach = Math.max(80, move === 0 ? r.x : move === 1 ? r.y : move === 4 ? Math.min(r.x, r.y) : Math.hypot(r.x, r.y));
-      angle += (v * dt) / reach;
-      if (angle >= Math.PI * (move === 4 ? 4 : 2)) { angle = 0; move = (move + 1) % MOVES.length; updateLabel(); }
-      pos = MOVES[move][1](angle, r);
-    } else {
-      // Random path, or gliding back to the centre before the coordinated moves start.
-      const dx = goal.x - pos.x, dy = goal.y - pos.y, d = Math.hypot(dx, dy);
-      const k = d ? Math.min(1, (v * dt) / d) : 0;
-      pos = { x: pos.x + dx * k, y: pos.y + dy * k };
-      if (d < 2) {
-        if (joining) { joining = false; pos = { x: 0, y: 0 }; }
-        else goal = randomPoint(r);
+    let travel = v * dt;
+    // Leftover distance carries past each vertex, so there is no pause when direction changes.
+    for (let hops = 0; travel > 0 && hops < 8; hops++) {
+      if (pattern === "coordinated" && !joining) {
+        const { path, round } = MOVES[move], p = path[vertex], m = Math.min(r.x, r.y);
+        goal = { x: p.x * (round ? m : r.x), y: p.y * (round ? m : r.y) };
       }
+      const dx = goal.x - pos.x, dy = goal.y - pos.y, d = Math.hypot(dx, dy);
+      if (d > travel) { pos = { x: pos.x + (dx / d) * travel, y: pos.y + (dy / d) * travel }; break; }
+      pos = { ...goal };
+      travel -= d;
+      if (joining) joining = false;
+      else if (pattern === "random") goal = randomPoint(r);
+      else if (++vertex >= MOVES[move].path.length) { vertex = 0; move = (move + 1) % MOVES.length; updateLabel(); }
     }
   }
   const x = Math.max(-r.x, Math.min(r.x, pos.x)), y = Math.max(-r.y, Math.min(r.y, pos.y));
@@ -97,7 +98,7 @@ function setScene(name: string) {
 }
 document.querySelectorAll<HTMLButtonElement>("[data-bg]").forEach(b => b.onclick = () => setScene(b.dataset.bg!));
 document.querySelectorAll<HTMLButtonElement>("[data-pattern]").forEach(b => b.onclick = () => {
-  pattern = b.dataset.pattern!; angle = 0; move = 0;
+  pattern = b.dataset.pattern!; vertex = 0; move = 0;
   joining = pattern === "coordinated";
   goal = joining ? { x: 0, y: 0 } : { ...pos };
   choose("pattern", pattern); updateLabel();
