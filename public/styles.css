@@ -40,31 +40,35 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 input[type=range]::-moz-range-thumb{width:26px;height:20px;border-radius:99px;border:1px solid #fff;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 #dot{position:relative;display:none;width:25px;height:25px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 3px var(--halo),0 0 16px var(--dot)}
-#dot::after{content:"";position:absolute;inset:25%;border-radius:50%;background:#000}
+#dot::after { content: ""; position: absolute; inset: 25%; border-radius: 50%; border: 2.5px solid #000; }
 [data-mode=dot] #mover{width:25px;height:25px}
 [data-mode=dot] #dot{display:block}
 [data-mode=dot] blockquote,[data-mode=dot] figcaption{display:none}
 .about{max-width:42rem;margin:2rem auto;padding:2rem;background:var(--panel);border-radius:1rem;line-height:1.6}
 .about h2{font-size:1.25rem;margin:.5rem 0}.about p{margin-bottom:1rem}
 @media(max-width:640px){header{padding:.8rem 1rem}.controls{margin:.5rem;font-size:.9rem}button{padding:.5rem .65rem}.about{margin:1rem}}
-/* About hint, bottom right */
+
+/* About hint, in line with the bottom menu */
 html { scroll-behavior: smooth; }
+.dock { position: relative; align-self: stretch; padding: 0 8rem; }
+@media (max-width: 1850px) { .dock { font-size: .85rem; } .dock input[type=range] { width: 6rem; } }
+@media (max-width: 1650px) { .dock { font-size: .76rem; padding: 0 7.5rem; } .dock input[type=range] { width: 4.5rem; } }
 .more {
-  align-self: flex-end; flex-shrink: 0;
-  margin: 0 1rem .75rem 0; padding: .5rem 1rem;
-  color: var(--ink); background: var(--panel);
+  position: absolute; right: 1rem; top: 50%; translate: 0 -50%;
+  padding: .5rem 1rem; color: var(--ink); background: var(--panel);
   border: 1px solid rgba(255,255,255,.45); border-radius: 99px;
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 4px 14px rgba(0,0,0,.18);
-  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18); text-decoration: none; white-space: nowrap;
+  animation: hide-hint .6s ease 60s forwards;
 }
 .more span { display: inline-block; margin-left: .3rem; animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .more span { animation: none; }
-}
-
-/* Hide the About hint one minute after the page loads */
-.more { animation: hide-hint .6s ease 60s forwards; }
 @keyframes hide-hint { to { opacity: 0; visibility: hidden; } }
+@media (max-width: 1440px) { .dock { padding: 0; } .more { position: static; translate: none; margin: 0 .4rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .more span { animation: none; } }
+
+/* Sound bubble: same space on both sides */
+.dock .controls + .controls { padding-right: 1.5rem; }
+#volume { margin: 0; }
+
+/* Height of the bottom menu above the edge: increase to lift it higher */
+.dock { margin-bottom: 1.5rem; }
