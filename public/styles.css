@@ -47,3 +47,24 @@ input[type=range]::-moz-range-thumb{width:26px;height:20px;border-radius:99px;bo
 .about{max-width:42rem;margin:2rem auto;padding:2rem;background:var(--panel);border-radius:1rem;line-height:1.6}
 .about h2{font-size:1.25rem;margin:.5rem 0}.about p{margin-bottom:1rem}
 @media(max-width:640px){header{padding:.8rem 1rem}.controls{margin:.5rem;font-size:.9rem}button{padding:.5rem .65rem}.about{margin:1rem}}
+/* About hint, bottom right */
+html { scroll-behavior: smooth; }
+.more {
+  align-self: flex-end; flex-shrink: 0;
+  margin: 0 1rem .75rem 0; padding: .5rem 1rem;
+  color: var(--ink); background: var(--panel);
+  border: 1px solid rgba(255,255,255,.45); border-radius: 99px;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  text-decoration: none;
+}
+.more span { display: inline-block; margin-left: .3rem; animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .more span { animation: none; }
+}
+
+/* Hide the About hint one minute after the page loads */
+.more { animation: hide-hint .6s ease 60s forwards; }
+@keyframes hide-hint { to { opacity: 0; visibility: hidden; } }
