@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="cream">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netra: Free Online Eye Focus Exercises for Screen Breaks</title>
+<meta name="description" content="Netra means healthy eye. A free in-browser eye exercise: follow moving, resizing positive quotes to practise focusing and eye tracking during screen breaks.">
+<meta name="keywords" content="Netra, healthy eyes, eye exercises online, eye focus exercise, eye tracking exercise, screen break, digital eye strain, computer eye strain, vision exercises, eye relaxation">
+<meta name="robots" content="index, follow, max-snippet:-1">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Netra: healthy eye">
+<meta property="og:description" content="Free eye focus and tracking exercise with moving, resizing quotes.">
+<meta property="og:url" content="https://example.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Netra","alternateName":"Netra, healthy eye","url":"https://example.com/","description":"Free in-browser eye focus and tracking exercise using moving, resizing quotes.","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="icon" href="Assets/netra.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<main class="app">
+  <header><h1>Netra</h1><p>Healthy eye</p><span id="move"></span></header>
+  <div id="stage" data-mode="text"><figure id="mover"><blockquote id="quote"></blockquote><figcaption id="author"></figcaption><span id="dot" aria-hidden="true"></span></figure></div>
+  <nav class="controls" aria-label="Exercise controls">
+    <div class="group seg" role="group" aria-label="Show">
+      <button data-show="text" aria-pressed="true">Text</button>
+      <button data-show="dot" aria-pressed="false">Dot</button>
+    </div>
+    <div class="group seg" role="group" aria-label="Pattern">
+      <button data-pattern="coordinated" aria-pressed="true">Coordinated</button>
+      <button data-pattern="random" aria-pressed="false">Random</button>
+    </div>
+    <label class="group">Size <input id="size" type="range" min="10" max="25" step="0.1" value="10"></label>
+    <label class="group">Speed <input id="speed" type="range" min="52" max="195" step="1" value="80"></label>
+    <div class="group seg" role="group" aria-label="Background">
+      <button data-bg="cream">Cream</button><button data-bg="desert">Desert</button><button data-bg="sea">Sea</button><button data-bg="sky">Sky</button><button data-bg="space">Space</button>
+    </div>
+    <button id="play">Pause</button>
+  </nav>
+</main>
+<section class="about">
+  <h2>What is Netra?</h2>
+  <p>Netra, meaning “healthy eye”, is a free eye focus and tracking exercise that runs in your browser. Positive quotes and calm sentences move across the screen and zoom smoothly in and out as they go. You can follow a dot instead.</p>
+  <h2>How to use it</h2>
+  <p>Sit at your usual distance, keep your head still and follow the words with your eyes. Coordinated moves horizontally, vertically, diagonally and in circles. Random takes an unpredictable path. A few minutes is enough, and stop if you feel discomfort, dizziness or headache.</p>
+  <p>Netra is a screen-break aid, not a medical treatment, and does not replace an eye examination.</p>
+</section>
+<script type="module" src="Game.js"></script>
+</body>
+</html>

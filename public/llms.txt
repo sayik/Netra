@@ -1,0 +1,9 @@
+# Netra
+> Netra ("healthy eye") is a free in-browser eye focus and tracking exercise. No account or install.
+
+Positive quotes move across the screen and zoom smoothly in and out. A dot can be shown instead of text.
+Patterns: Coordinated (horizontal, vertical, diagonal, circular) and Random.
+Backgrounds: cream, desert, sea, sky, space. Five speed levels.
+It is a screen-break aid, not a medical treatment.
+
+- [Open Netra](https://example.com/)
